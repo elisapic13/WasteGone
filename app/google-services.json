@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "1018322245646",
-    "project_id": "wastegone-bb970",
-    "storage_bucket": "wastegone-bb970.firebasestorage.app"
+    "project_number": "995225759304",
+    "project_id": "wastegoneista",
+    "storage_bucket": "wastegoneista.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1018322245646:android:26f798a832fccbe179c45f",
+        "mobilesdk_app_id": "1:995225759304:android:65f3c15d31d4b6290e727d",
         "android_client_info": {
           "package_name": "it.giga.wastegone"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA4dO4zwNQ-Uov_MGwlqs-KekdqEkVYGMg"
+          "current_key": "AIzaSyAmvggPHxKt7RjPWjW5O6jOIv-MvcZuk9s"
         }
       ],
       "services": {
