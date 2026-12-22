@@ -74,37 +74,6 @@ public class SezioneEventiActivity extends AppCompatActivity {
   }
 
   /**
-   * Recupera la lista degli eventi.
-   *
-   * @param events La lista degli eventi da popolare.
-   *
-   * @return La lista popolata degli eventi.
-   */
-  private List<Event> getEvents(List<Event> events) {
-    EventiLogic eventiLogic = new EventiLogic();
-
-    // Popola la lista degli eventi da Firebase
-    eventiLogic.getAllEvent().addOnSuccessListener(queryDocumentSnapshots -> {
-      if (!queryDocumentSnapshots.isEmpty()) {
-        // Converte i documenti in oggetti Event
-        queryDocumentSnapshots.forEach(documentSnapshot -> {
-          Event event = documentSnapshot.toObject(Event.class);
-          events.add(event);
-        });
-      } else {
-        // Gestione del caso in cui non ci siano eventi
-        Toast.makeText(this, "Nessun evento disponibile", Toast.LENGTH_SHORT).show();
-      }
-    }).addOnFailureListener(e -> {
-      // Gestione degli errori
-      Toast.makeText(this, "Errore nel caricamento degli eventi: " + e.getMessage(),
-              Toast.LENGTH_SHORT).show();
-    });
-
-    return events;
-  }
-
-  /**
    * Gestisce l'evento di click per il testo della descrizione dell'evento.
    *
    * @param event L'evento di cui visualizzare le informazioni.
