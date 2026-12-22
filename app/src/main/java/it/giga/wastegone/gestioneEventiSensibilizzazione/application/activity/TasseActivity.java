@@ -15,7 +15,7 @@ import java.util.List;
 import android.widget.Button;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaAdapter;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseTassaDAO;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
 
 /**
@@ -25,6 +25,7 @@ public class TasseActivity extends AppCompatActivity {
 
   private RecyclerView recyclerViewTasse;
   private TassaAdapter tassaAdapter;
+  private TassaLogic tassaLogic;
   private List<Tassa> tasseList;
   private Button btnIndietro;
 
@@ -56,8 +57,8 @@ public class TasseActivity extends AppCompatActivity {
 
     // Inizializza la lista delle tasse e l'adapter
     tasseList = new ArrayList<>();
-    FirebaseTassaDAO firebaseTassaDAO = new FirebaseTassaDAO();
-    tassaAdapter = new TassaAdapter(this, tasseList, firebaseTassaDAO);
+    tassaLogic = new TassaLogic();
+    tassaAdapter = new TassaAdapter(this, tasseList);
     recyclerViewTasse.setAdapter(tassaAdapter);
 
     // Listener per tornare indietro quando viene premuto il bottone Indietro
@@ -82,6 +83,9 @@ public class TasseActivity extends AppCompatActivity {
   private void loadTasseFromDatabase() {
     String userID = FirebaseAuth.getInstance().getCurrentUser().getUid();
     Log.d("TasseActivity", "Caricamento dati dal database per l'utente: " + userID);
-    tassaAdapter.loadTasseFromDatabase(userID);
+    tassaLogic.getTasseByUserId(userID)
+            .addOnSuccessListener(tassaAdapter::setTasse)
+            .addOnFailureListener(e ->
+                    Log.e("TasseActivity", "Errore nel recupero dei documenti: ", e));
   }
 }
