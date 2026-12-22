@@ -11,7 +11,7 @@ public class VerificaTassaTest14 {
         String nome = "Giovanni";
         String cognome= "Verdi";
         String numeroCarta = "1111222233334444";
-        String scadenza = "04/25";
+        String scadenza = "04/27";
         String cvv = "123";
 
         VerificaTassaMethod verificaTassaMethod = new VerificaTassaMethod();

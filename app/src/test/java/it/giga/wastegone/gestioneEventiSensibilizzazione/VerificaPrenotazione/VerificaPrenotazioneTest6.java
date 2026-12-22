@@ -10,7 +10,7 @@ public class VerificaPrenotazioneTest6 {
   public void testPrenotazione() {
     String userId = "UserID";
     String descrizione = "TV danneggiata";
-    String data = "06/01/2025";
+    String data = "06/01/2027";
     String ora = "12:00";
 
     VerificaPrenotazioneMethod verificaPrenotazioneMethod = new VerificaPrenotazioneMethod();
