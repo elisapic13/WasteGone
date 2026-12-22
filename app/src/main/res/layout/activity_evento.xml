@@ -9,10 +9,11 @@
     tools:context=".gestioneEventiSensibilizzazione.application.activity.EventoActivity">
 
     <fragment
-        android:id="@+id/navbarFragment"
-        android:name="it.giga.wastegone.gestioneProfiloUtente.application.activity.NavbarFragment"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+            android:id="@+id/navbarFragment"
+            android:name="it.giga.wastegone.gestioneProfiloUtente.application.activity.NavbarFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvTesto"
