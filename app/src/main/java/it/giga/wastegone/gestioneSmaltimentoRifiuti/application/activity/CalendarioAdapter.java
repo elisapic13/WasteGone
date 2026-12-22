@@ -1,4 +1,4 @@
-package it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic;
+package it.giga.wastegone.gestioneSmaltimentoRifiuti.application.activity;
 
 import android.content.Context;
 import android.graphics.Color;

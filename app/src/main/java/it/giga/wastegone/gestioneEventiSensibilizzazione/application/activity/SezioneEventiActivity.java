@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.EventAdapter;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.EventiLogic;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
 

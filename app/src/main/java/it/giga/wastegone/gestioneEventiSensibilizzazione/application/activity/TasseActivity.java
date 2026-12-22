@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import android.widget.Button;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaAdapter;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
 

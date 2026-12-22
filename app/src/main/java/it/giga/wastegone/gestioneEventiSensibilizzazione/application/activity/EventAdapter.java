@@ -1,4 +1,4 @@
-package it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic;
+package it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity;
 
 import android.content.Context;
 import android.content.Intent;
@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity.EventoActivity;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
 import java.util.List;
 /**

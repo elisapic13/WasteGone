@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.CalendarioAdapter;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.CalendarioLogic;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.storage.entity.Rifiuto;
 
