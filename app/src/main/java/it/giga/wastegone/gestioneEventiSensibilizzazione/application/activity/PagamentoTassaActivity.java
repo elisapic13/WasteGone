@@ -13,8 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseTassaDAO;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
 import it.giga.wastegone.utils.FormUtils;
 import it.giga.wastegone.utils.FormUtils.PagamentoException;
 
@@ -25,7 +24,7 @@ public class PagamentoTassaActivity extends AppCompatActivity {
 
   private EditText etNome, etCognome, etNumeroCarta, etDataScadenza, etCVV;
   private Button btnConfermaPagamento, btnIndietro;
-  private FirebaseTassaDAO firebaseTassaDAO;
+  private TassaLogic tassaLogic;
   private String tassaId;
 
   /**
@@ -52,7 +51,7 @@ public class PagamentoTassaActivity extends AppCompatActivity {
     btnConfermaPagamento = findViewById(R.id.btnConfermaPagamento);
     btnIndietro = findViewById(R.id.btnIndietro);
 
-    firebaseTassaDAO = new FirebaseTassaDAO();
+    tassaLogic = new TassaLogic();
     tassaId = getIntent().getStringExtra("tassaId");
 
     btnConfermaPagamento.setOnClickListener(this::onConfermaPagamentoClicked);
@@ -89,11 +88,9 @@ public class PagamentoTassaActivity extends AppCompatActivity {
     boolean pagamentoRiuscito = eseguiPagamento(nome, cognome, numeroCarta, dataScadenza, cvv);
 
     if (pagamentoRiuscito) {
-      firebaseTassaDAO.doRetrieveTassaById(tassaId).addOnSuccessListener(documentSnapshot -> {
-        Tassa tassa = documentSnapshot.toObject(Tassa.class);
+      tassaLogic.getTassaById(tassaId).addOnSuccessListener(tassa -> {
         if (tassa != null) {
-          tassa.setIsPagato(true);
-          firebaseTassaDAO.doUpdateTassa(tassa, tassaId)
+          tassaLogic.segnaComePagata(tassa, tassaId)
                   .addOnSuccessListener(a -> {
                     Toast.makeText(this, "Pagamento effettuato con successo",
                             Toast.LENGTH_SHORT).show();

@@ -1,18 +1,14 @@
-package it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic;
+package it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity.EventoActivity;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseEventDAO;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
 import java.util.List;
 /**
@@ -23,19 +19,16 @@ import java.util.List;
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
   private List<Event> eventList;
   private Context context;
-  private FirebaseEventDAO eventDao;
 
   /**
    * Costruttore per EventAdapter.
    *
    * @param context   il contesto in cui viene utilizzato l'adapter
    * @param eventList la lista degli eventi da visualizzare
-   * @param eventDao  l'oggetto di accesso ai dati per gli eventi
    */
-  public EventAdapter(Context context, List<Event> eventList, FirebaseEventDAO eventDao) {
+  public EventAdapter(Context context, List<Event> eventList) {
     this.context = context;
     this.eventList = eventList;
-    this.eventDao = eventDao;
   }
 
   /**
@@ -88,29 +81,14 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
   }
 
   /**
-  * Carica gli eventi dal database e aggiorna l'adapter.
+  * Sostituisce gli eventi visualizzati e aggiorna l'adapter.
+  *
+  * @param events i nuovi eventi da visualizzare
   */
-  public void loadEventsFromDatabase() {
-    Log.d("EventAdapter", "Caricamento eventi dal database...");
-    eventDao.doRetrieveAllEvent()
-                .addOnCompleteListener(task -> {
-                  if (task.isSuccessful()) {
-                    eventList.clear();
-                    for (QueryDocumentSnapshot document : task.getResult()) {
-                      try {
-                        Event event = document.toObject(Event.class);
-                        eventList.add(event);
-                      } catch (Exception e) {
-                        Log.e("EventAdapter", "Errore nel parsing del documento: ", e);
-                      }
-                    }
-                    notifyDataSetChanged();
-                    Log.d("EventAdapter", "Eventi caricati con successo.");
-                  } else {
-                    Log.e("EventAdapter", "Errore nel recupero degli eventi: ",
-                                task.getException());
-                  }
-                });
+  public void setEvents(List<Event> events) {
+    eventList.clear();
+    eventList.addAll(events);
+    notifyDataSetChanged();
   }
 
   /**

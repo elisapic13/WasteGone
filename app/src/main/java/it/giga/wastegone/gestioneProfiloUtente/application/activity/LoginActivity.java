@@ -16,7 +16,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
-import com.google.firebase.auth.FirebaseAuth;
 import it.giga.wastegone.start.MainActivity;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.LoginCampiException;
@@ -36,7 +35,6 @@ public class LoginActivity extends AppCompatActivity {
   private FormUtils formUtils = new FormUtils();
   private Boolean result;
   private LoginRegisterLogic loginRegisterLogic;
-  private FirebaseAuth auth;
 
 
   /**
@@ -130,10 +128,6 @@ public class LoginActivity extends AppCompatActivity {
 
   public boolean getResult() {
     return result;
-  }
-
-  public void setAuth(FirebaseAuth auth) {
-    this.auth = auth;
   }
 
   public void setLoginRegisterLogic(LoginRegisterLogic loginRegisterLogic) {

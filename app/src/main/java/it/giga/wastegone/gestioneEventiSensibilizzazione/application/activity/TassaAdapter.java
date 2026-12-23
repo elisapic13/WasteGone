@@ -1,8 +1,7 @@
-package it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic;
+package it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,10 +9,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
 import it.giga.wastegone.R;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity.PagamentoTassaActivity;
-import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseTassaDAO;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
 import java.util.List;
 
@@ -25,19 +21,16 @@ import java.util.List;
 public class TassaAdapter extends RecyclerView.Adapter<TassaAdapter.TassaViewHolder> {
   private List<Tassa> tasseList;
   private Context context;
-  private FirebaseTassaDAO dao;
   /**
   * Costruttore per TassaAdapter.
   *
   * @param context Il contesto in cui viene utilizzato l'adapter.
   * @param tasseList La lista delle tasse da visualizzare.
-  * @param dao L'oggetto di accesso ai dati per le operazioni Firebase.
   */
 
-  public TassaAdapter(Context context, List<Tassa> tasseList, FirebaseTassaDAO dao) {
+  public TassaAdapter(Context context, List<Tassa> tasseList) {
     this.context = context;
     this.tasseList = tasseList;
-    this.dao = dao;
   }
 
   @NonNull
@@ -75,32 +68,14 @@ public class TassaAdapter extends RecyclerView.Adapter<TassaAdapter.TassaViewHol
   }
 
   /**
-     * Carica la lista delle tasse dal database per un utente specifico.
+     * Sostituisce le tasse visualizzate e aggiorna l'adapter.
      *
-     * @param userId L'ID dell'utente le cui tasse devono essere caricate.
+     * @param tasse Le nuove tasse da visualizzare.
      */
-  public void loadTasseFromDatabase(String userId) {
-    Log.d("TassaAdapter", "Caricamento dati dal database...");
-    dao.doRetrieveAllTasseByUserId(userId)
-                .addOnCompleteListener(task -> {
-                  if (task.isSuccessful()) {
-                    tasseList.clear();
-                    for (QueryDocumentSnapshot document : task.getResult()) {
-                      try {
-                        Tassa tassa = document.toObject(Tassa.class);
-                        tassa.setDocumentId(document.getId());
-                        tasseList.add(tassa);
-                      } catch (Exception e) {
-                        Log.e("TassaAdapter", "Errore nel parsing del documento: ", e);
-                      }
-                    }
-                    notifyDataSetChanged();
-                    Log.d("TassaAdapter", "Dati caricati con successo.");
-                  } else {
-                    Log.e("TassaAdapter", "Errore nel recupero dei documenti: ",
-                            task.getException());
-                  }
-                });
+  public void setTasse(List<Tassa> tasse) {
+    tasseList.clear();
+    tasseList.addAll(tasse);
+    notifyDataSetChanged();
   }
 
   /**

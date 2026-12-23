@@ -9,13 +9,15 @@
     app:cardElevation="4dp">
 
     <LinearLayout
-        android:layout_width="377dp"
-        android:layout_height="144dp"
-        android:background="@color/beige"
-        android:orientation="vertical"
-        android:padding="16dp"
-        tools:layout_editor_absoluteX="8dp"
-        tools:layout_editor_absoluteY="0dp">
+            android:layout_width="377dp"
+            android:layout_height="144dp"
+            android:background="@color/beige"
+            android:orientation="vertical"
+            android:padding="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:layout_editor_absoluteX="8dp"
+            tools:layout_editor_absoluteY="0dp">
 
         <TextView
             android:id="@+id/tvImporto"
