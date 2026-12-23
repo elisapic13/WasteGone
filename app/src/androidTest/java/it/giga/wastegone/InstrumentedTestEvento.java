@@ -1,5 +1,13 @@
 package it.giga.wastegone;
 
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
+
+import org.junit.Before;
+
+import java.util.concurrent.TimeUnit;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -48,6 +56,45 @@ public class InstrumentedTestEvento {
         return valore[0];
     }
 
+    @Before
+    public void preparaEventiSuFirestore() throws Exception {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String oggi = LocalDate.now().format(f);
+        String ieri = LocalDate.now().minusDays(1).format(f);
+        String domani = LocalDate.now().plusDays(1).format(f);
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        aggiornaOCreaEvento(db, "IN_CORSO", oggi, "test_evento_in_corso");
+        aggiornaOCreaEvento(db, "TERMINATO", ieri, "test_evento_terminato");
+        aggiornaOCreaEvento(db, "IN_PROGRAMMA", domani, "test_evento_in_programma");
+    }
+
+    private void aggiornaOCreaEvento(FirebaseFirestore db, String stato, String data, String idFallback) throws Exception {
+        QuerySnapshot snapshot = Tasks.await(
+                db.collection("Eventi")
+                        .whereEqualTo("stato", stato)
+                        .get(),
+                5, TimeUnit.SECONDS
+        );
+
+        if (snapshot.isEmpty()) {
+            java.util.Map<String, Object> evento = new java.util.HashMap<>();
+            evento.put("stato", stato);
+            evento.put("data", data);
+            Tasks.await(
+                    db.collection("Eventi").document(idFallback).set(evento),
+                    5, TimeUnit.SECONDS
+            );
+        } else {
+            for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                Tasks.await(
+                        doc.getReference().update("data", data),
+                        5, TimeUnit.SECONDS
+                );
+            }
+        }
+    }
     // Stato Non Valido
     @Test
     public void checkStatoNonValido() {
