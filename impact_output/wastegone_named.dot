@@ -1,13 +1,13 @@
-// 0:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/EventoActivity.java
-// 1:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/PagamentoTassaActivity.java
-// 2:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/PrenotazioneActivity.java
-// 3:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/RecuperoEventoActivity.java
-// 4:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/SezioneEventiActivity.java
-// 5:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/TasseActivity.java
-// 6:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/EventAdapter.java
-// 7:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/EventiLogic.java
-// 8:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/PrenotazioneLogic.java
-// 9:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/TassaAdapter.java
+// 0:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/EventAdapter.java
+// 1:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/EventoActivity.java
+// 2:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/PagamentoTassaActivity.java
+// 3:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/PrenotazioneActivity.java
+// 4:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/RecuperoEventoActivity.java
+// 5:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/SezioneEventiActivity.java
+// 6:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/TassaAdapter.java
+// 7:it/giga/wastegone/gestioneEventiSensibilizzazione/application/activity/TasseActivity.java
+// 8:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/EventiLogic.java
+// 9:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/PrenotazioneLogic.java
 // 10:it/giga/wastegone/gestioneEventiSensibilizzazione/application/logic/TassaLogic.java
 // 11:it/giga/wastegone/gestioneEventiSensibilizzazione/storage/dataAccess/FirebaseEventDAO.java
 // 12:it/giga/wastegone/gestioneEventiSensibilizzazione/storage/dataAccess/FirebasePrenotazioneDAO.java
@@ -20,36 +20,35 @@
 // 19:it/giga/wastegone/gestioneProfiloUtente/application/activity/NotificationManagementActivity.java
 // 20:it/giga/wastegone/gestioneProfiloUtente/application/activity/RegisterActivity.java
 // 21:it/giga/wastegone/gestioneProfiloUtente/application/exception/CampiException.java
-// 22:it/giga/wastegone/gestioneProfiloUtente/application/exception/ExceptionLogic.java
-// 23:it/giga/wastegone/gestioneProfiloUtente/application/exception/LoginCampiException.java
-// 24:it/giga/wastegone/gestioneProfiloUtente/application/exception/LoginException.java
-// 25:it/giga/wastegone/gestioneProfiloUtente/application/exception/RegistrazioneException.java
-// 26:it/giga/wastegone/gestioneProfiloUtente/application/logic/LoginRegisterLogic.java
-// 27:it/giga/wastegone/gestioneProfiloUtente/application/logic/NotificationLogic.java
-// 28:it/giga/wastegone/gestioneProfiloUtente/storage/dataAccess/FirebaseUserDAO.java
-// 29:it/giga/wastegone/gestioneProfiloUtente/storage/entity/User.java
-// 30:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/CalendarioActivity.java
+// 22:it/giga/wastegone/gestioneProfiloUtente/application/exception/LoginCampiException.java
+// 23:it/giga/wastegone/gestioneProfiloUtente/application/exception/LoginException.java
+// 24:it/giga/wastegone/gestioneProfiloUtente/application/exception/RegistrazioneException.java
+// 25:it/giga/wastegone/gestioneProfiloUtente/application/logic/LoginRegisterLogic.java
+// 26:it/giga/wastegone/gestioneProfiloUtente/application/logic/NotificationLogic.java
+// 27:it/giga/wastegone/gestioneProfiloUtente/storage/dataAccess/FirebaseUserDAO.java
+// 28:it/giga/wastegone/gestioneProfiloUtente/storage/entity/User.java
+// 29:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/CalendarioActivity.java
+// 30:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/CalendarioAdapter.java
 // 31:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/MapsActivity.java
 // 32:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/RecuperoRifiutoActivity.java
 // 33:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/activity/SegnalazioneActivity.java
-// 34:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/exception/ExceptionExample.java
-// 35:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/logic/CalendarioAdapter.java
-// 36:it/giga/wastegone/gestioneSmaltimentoRifiuti/storage/dataAccess/FirebaseRifiutoDAO.java
-// 37:it/giga/wastegone/gestioneSmaltimentoRifiuti/storage/entity/Rifiuto.java
-// 38:it/giga/wastegone/start/MainActivity.java
-// 39:it/giga/wastegone/utils/FormUtils.java
+// 34:it/giga/wastegone/gestioneSmaltimentoRifiuti/application/logic/CalendarioLogic.java
+// 35:it/giga/wastegone/gestioneSmaltimentoRifiuti/storage/dataAccess/FirebaseRifiutoDAO.java
+// 36:it/giga/wastegone/gestioneSmaltimentoRifiuti/storage/entity/Rifiuto.java
+// 37:it/giga/wastegone/start/MainActivity.java
+// 38:it/giga/wastegone/utils/FormUtils.java
 digraph
 {
-  0 [label="0: EventoActivity"];
-  1 [label="1: PagamentoTassaActivity"];
-  2 [label="2: PrenotazioneActivity"];
-  3 [label="3: RecuperoEventoActivity"];
-  4 [label="4: SezioneEventiActivity"];
-  5 [label="5: TasseActivity"];
-  6 [label="6: EventAdapter"];
-  7 [label="7: EventiLogic"];
-  8 [label="8: PrenotazioneLogic"];
-  9 [label="9: TassaAdapter"];
+  0 [label="0: EventAdapter"];
+  1 [label="1: EventoActivity"];
+  2 [label="2: PagamentoTassaActivity"];
+  3 [label="3: PrenotazioneActivity"];
+  4 [label="4: RecuperoEventoActivity"];
+  5 [label="5: SezioneEventiActivity"];
+  6 [label="6: TassaAdapter"];
+  7 [label="7: TasseActivity"];
+  8 [label="8: EventiLogic"];
+  9 [label="9: PrenotazioneLogic"];
   10 [label="10: TassaLogic"];
   11 [label="11: FirebaseEventDAO"];
   12 [label="12: FirebasePrenotazioneDAO"];
@@ -62,87 +61,86 @@ digraph
   19 [label="19: NotificationManagementActivity"];
   20 [label="20: RegisterActivity"];
   21 [label="21: CampiException"];
-  22 [label="22: ExceptionLogic"];
-  23 [label="23: LoginCampiException"];
-  24 [label="24: LoginException"];
-  25 [label="25: RegistrazioneException"];
-  26 [label="26: LoginRegisterLogic"];
-  27 [label="27: NotificationLogic"];
-  28 [label="28: FirebaseUserDAO"];
-  29 [label="29: User"];
-  30 [label="30: CalendarioActivity"];
+  22 [label="22: LoginCampiException"];
+  23 [label="23: LoginException"];
+  24 [label="24: RegistrazioneException"];
+  25 [label="25: LoginRegisterLogic"];
+  26 [label="26: NotificationLogic"];
+  27 [label="27: FirebaseUserDAO"];
+  28 [label="28: User"];
+  29 [label="29: CalendarioActivity"];
+  30 [label="30: CalendarioAdapter"];
   31 [label="31: MapsActivity"];
   32 [label="32: RecuperoRifiutoActivity"];
   33 [label="33: SegnalazioneActivity"];
-  34 [label="34: ExceptionExample"];
-  35 [label="35: CalendarioAdapter"];
-  36 [label="36: FirebaseRifiutoDAO"];
-  37 [label="37: Rifiuto"];
-  38 [label="38: MainActivity"];
-  39 [label="39: FormUtils"];
-	7 -> 14;
-	17 -> 24;
+  34 [label="34: CalendarioLogic"];
+  35 [label="35: FirebaseRifiutoDAO"];
+  36 [label="36: Rifiuto"];
+  37 [label="37: MainActivity"];
+  38 [label="38: FormUtils"];
+	17 -> 25;
+	35 -> 36;
 	17 -> 23;
-	1 -> 13;
-	18 -> 30;
-	6 -> 0;
-	39 -> 21;
-	17 -> 26;
-	20 -> 29;
-	39 -> 23;
-	39 -> 25;
-	38 -> 4;
-	20 -> 26;
-	26 -> 28;
+	17 -> 22;
+	6 -> 2;
+	7 -> 16;
+	5 -> 0;
+	5 -> 1;
+	10 -> 13;
+	20 -> 28;
+	18 -> 37;
+	7 -> 10;
 	20 -> 25;
-	18 -> 38;
-	7 -> 11;
 	17 -> 20;
-	26 -> 29;
-	30 -> 37;
-	5 -> 9;
+	10 -> 16;
+	20 -> 24;
+	5 -> 8;
 	30 -> 36;
-	8 -> 15;
-	30 -> 35;
-	1 -> 16;
+	7 -> 6;
+	34 -> 35;
+	8 -> 14;
+	37 -> 5;
+	8 -> 11;
 	11 -> 14;
 	18 -> 20;
+	3 -> 38;
 	20 -> 17;
-	5 -> 13;
-	5 -> 16;
+	2 -> 10;
+	5 -> 14;
+	18 -> 29;
 	20 -> 21;
 	12 -> 15;
-	9 -> 1;
-	19 -> 39;
 	18 -> 5;
-	18 -> 4;
-	18 -> 2;
-	32 -> 36;
-	35 -> 37;
+	0 -> 1;
+	18 -> 3;
+	19 -> 38;
+	32 -> 35;
 	4 -> 11;
-	38 -> 33;
 	4 -> 14;
+	18 -> 7;
 	13 -> 16;
-	28 -> 29;
-	38 -> 31;
 	18 -> 17;
 	18 -> 19;
-	33 -> 38;
-	2 -> 8;
-	19 -> 27;
-	1 -> 39;
-	17 -> 39;
+	29 -> 36;
+	29 -> 34;
+	33 -> 37;
+	37 -> 33;
+	27 -> 28;
+	29 -> 30;
+	19 -> 26;
+	37 -> 31;
+	38 -> 21;
+	38 -> 22;
 	17 -> 38;
-	20 -> 39;
-	36 -> 37;
-	2 -> 39;
-	9 -> 13;
-	4 -> 0;
-	3 -> 14;
-	9 -> 16;
-	4 -> 7;
-	4 -> 6;
-	6 -> 11;
-	3 -> 11;
-	6 -> 14;
+	38 -> 24;
+	17 -> 37;
+	0 -> 14;
+	34 -> 36;
+	20 -> 38;
+	3 -> 9;
+	2 -> 38;
+	25 -> 28;
+	25 -> 27;
+	6 -> 16;
+	9 -> 15;
 }
