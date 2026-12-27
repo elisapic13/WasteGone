@@ -5,6 +5,7 @@ import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.Tassa
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseEventDAO;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess.FirebaseTassaDAO;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
+import it.giga.wastegone.gestioneProfiloUtente.storage.dataAccess.FirebaseUserDAO;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.CalendarioLogic;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.storage.dataAccess.FirebaseRifiutoDAO;
 
@@ -33,6 +34,6 @@ public final class LogicFactory {
 
   /** Crea la logica di login e registrazione. */
   public static LoginRegisterLogic loginRegisterLogic() {
-    return new LoginRegisterLogic();
+    return new LoginRegisterLogic(new FirebaseUserDAO());
   }
 }

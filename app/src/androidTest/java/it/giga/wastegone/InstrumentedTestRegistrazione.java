@@ -8,21 +8,17 @@ import static org.mockito.Mockito.*;
 import android.widget.EditText;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
-import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import it.giga.wastegone.gestioneProfiloUtente.application.activity.RegisterActivity;
+import it.giga.wastegone.gestioneProfiloUtente.application.exception.EmailGiaInUsoException;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
+import it.giga.wastegone.utils.Callback;
 
 @RunWith(AndroidJUnit4.class)
 public class InstrumentedTestRegistrazione {
@@ -30,35 +26,19 @@ public class InstrumentedTestRegistrazione {
   @Mock
   private LoginRegisterLogic mockLoginRegisterLogic;
 
-  @Mock
-  private Task<AuthResult> mockTask;
-
-  @Captor
-  private ArgumentCaptor<OnCompleteListener<AuthResult>> captorListener;
-
   @Before
   public void setUp() {
     MockitoAnnotations.openMocks(this);
-
-    // Configura il comportamento di createUser per restituire mockTask
-    when(mockLoginRegisterLogic.createUser(anyString(), anyString())).thenReturn(mockTask);
-
-    // Configura addOnCompleteListener per simulare il completamento del Task
-    doAnswer(invocation -> {
-      OnCompleteListener<AuthResult> listener = invocation.getArgument(0);
-      listener.onComplete(mockTask); // Simula il completamento del task
-      return null;
-    }).when(mockTask).addOnCompleteListener(any());
   }
 
   @Test
   public void testOnRegisterClicked_EmailAlreadyExists() throws InterruptedException {
-    // Simula che il Task fallisca
-    when(mockTask.isSuccessful()).thenReturn(false);
-
-    // Simula che il Task restituisca un'eccezione specifica di Firebase
-    when(mockTask.getException()).thenReturn(new FirebaseAuthUserCollisionException(
-            "ERROR_EMAIL_ALREADY_IN_USE", "Email già in uso"));
+    // Simula che la creazione dell'utente fallisca perché l'email è già in uso
+    doAnswer(invocation -> {
+      Callback<String> callback = invocation.getArgument(2);
+      callback.onError(new EmailGiaInUsoException(null));
+      return null;
+    }).when(mockLoginRegisterLogic).createUser(anyString(), anyString(), any());
 
     CountDownLatch latch = new CountDownLatch(1); // Per sincronizzare il callback
 
@@ -71,7 +51,7 @@ public class InstrumentedTestRegistrazione {
         activity.onRegisterClicked("Waste", "Gone", "Via Ciao 2", "wg@gmail.com", "Wastegone1!", "Wastegone1!");
 
         // Verifica che createUser sia stato chiamato
-        verify(mockLoginRegisterLogic).createUser(eq("wg@gmail.com"), eq("Wastegone1!"));
+        verify(mockLoginRegisterLogic).createUser(eq("wg@gmail.com"), eq("Wastegone1!"), any());
 
         // Simula il completamento del task
         latch.countDown();
