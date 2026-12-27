@@ -7,6 +7,10 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.repository.EventRepository;
+import it.giga.wastegone.utils.Callback;
+import java.util.ArrayList;
 
 import java.util.Arrays;
 import java.util.List;
@@ -17,8 +21,7 @@ import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
  * Questa classe rappresenta un oggetto per l'interazione con i dati degli eventi di
  * sensibilizzazione memorizzati nel database Firebase Firestore.
  */
-public class FirebaseEventDAO {
-  private static final String TABLE_NAME = "Eventi";
+public class FirebaseEventDAO implements EventRepository {  private static final String TABLE_NAME = "Eventi";
 
   FirebaseFirestore db;
 
@@ -139,5 +142,21 @@ public class FirebaseEventDAO {
    */
   public Task<QuerySnapshot> doRetrieveAllEventByLuogo(String luogo) {
     return db.collection(TABLE_NAME).whereEqualTo("luogo", luogo).get();
+  }
+
+  @Override
+  public void getAllEvents(Callback<List<Event>> callback) {
+    doRetrieveAllEvent().continueWith(task -> {
+              List<Event> events = new ArrayList<>();
+              for (QueryDocumentSnapshot document : task.getResult()) {
+                try {
+                  events.add(document.toObject(Event.class));
+                } catch (RuntimeException e) {
+                  // documento non valido: viene ignorato
+                }
+              }
+              return events;
+            }).addOnSuccessListener(callback::onSuccess)
+            .addOnFailureListener(callback::onError);
   }
 }
