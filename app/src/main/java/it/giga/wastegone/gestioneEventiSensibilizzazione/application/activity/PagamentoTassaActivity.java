@@ -1,5 +1,7 @@
 package it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity;
 
+import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
+import it.giga.wastegone.utils.Callback;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -89,22 +91,33 @@ public class PagamentoTassaActivity extends AppCompatActivity {
     boolean pagamentoRiuscito = eseguiPagamento(nome, cognome, numeroCarta, dataScadenza, cvv);
 
     if (pagamentoRiuscito) {
-      tassaLogic.getTassaById(tassaId).addOnSuccessListener(tassa -> {
-        if (tassa != null) {
-          tassaLogic.segnaComePagata(tassa, tassaId)
-                  .addOnSuccessListener(a -> {
-                    Toast.makeText(this, "Pagamento effettuato con successo",
-                            Toast.LENGTH_SHORT).show();
-                    finish();
-                  })
-                  .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Errore durante l'aggiornamento del database",
-                            Toast.LENGTH_SHORT).show();
-                  });
+      tassaLogic.getTassaById(tassaId, new Callback<Tassa>() {
+        @Override
+        public void onSuccess(Tassa tassa) {
+          if (tassa != null) {
+            tassaLogic.segnaComePagata(tassa, tassaId, new Callback<Void>() {
+              @Override
+              public void onSuccess(Void risultato) {
+                Toast.makeText(PagamentoTassaActivity.this, "Pagamento effettuato con successo",
+                        Toast.LENGTH_SHORT).show();
+                finish();
+              }
+
+              @Override
+              public void onError(Throwable errore) {
+                Toast.makeText(PagamentoTassaActivity.this,
+                        "Errore durante l'aggiornamento del database",
+                        Toast.LENGTH_SHORT).show();
+              }
+            });
+          }
         }
-      }).addOnFailureListener(e -> {
-        Toast.makeText(this, "Errore durante il recupero della tassa",
-                Toast.LENGTH_SHORT).show();
+
+        @Override
+        public void onError(Throwable errore) {
+          Toast.makeText(PagamentoTassaActivity.this, "Errore durante il recupero della tassa",
+                  Toast.LENGTH_SHORT).show();
+        }
       });
     } else {
       Toast.makeText(this, "Errore durante il pagamento", Toast.LENGTH_SHORT).show();
