@@ -8,23 +8,19 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.FirebaseApp;
-import com.google.firebase.auth.AuthResult;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.CampiException;
+import it.giga.wastegone.gestioneProfiloUtente.application.exception.EmailGiaInUsoException;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.RegistrazioneException;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
 import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneProfiloUtente.storage.entity.User;
+import it.giga.wastegone.utils.Callback;
 import it.giga.wastegone.utils.FormUtils;
 
 /**
@@ -162,37 +158,39 @@ public class RegisterActivity extends AppCompatActivity {
       formUtils.controllaRegistrazione(email, password, confermaPassword);
       formUtils.controllaAltriCampi(nome, cognome, indirizzo);
 
-      loginRegisterLogic.createUser(email, password).addOnCompleteListener(new
-                                                           OnCompleteListener<AuthResult>() {
+      loginRegisterLogic.createUser(email, password, new Callback<String>() {
         @Override
-        public void onComplete(@NonNull Task<AuthResult> task) {
-          if (task.isSuccessful()) {
-            String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
-            User user = new User(nome, cognome, email, indirizzo);
+        public void onSuccess(String userId) {
+          User user = new User(nome, cognome, email, indirizzo);
 
-            loginRegisterLogic.saveUser(user, userId).addOnCompleteListener(saveTask -> {
-              if (saveTask.isSuccessful()) {
-                Toast.makeText(RegisterActivity.this,
-                        "Registrazione avvenuta con successo", Toast.LENGTH_SHORT).show();
-                result = true;
-                Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
-                startActivity(intent);
-              } else {
-                Toast.makeText(RegisterActivity.this,
-                        "Errore nel salvataggio dei dati utente", Toast.LENGTH_SHORT).show();
-                result = false;
-              }
-            });
-          } else {
-            Exception exception = task.getException();
-            if (exception instanceof FirebaseAuthUserCollisionException) {
-              etEmail.setError("Indirizzo email già in uso");
-            } else {
+          loginRegisterLogic.saveUser(user, userId, new Callback<Void>() {
+            @Override
+            public void onSuccess(Void risultato) {
               Toast.makeText(RegisterActivity.this,
-                      "Errore durante la registrazione", Toast.LENGTH_SHORT).show();
+                      "Registrazione avvenuta con successo", Toast.LENGTH_SHORT).show();
+              result = true;
+              Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+              startActivity(intent);
             }
-            result = false;
+
+            @Override
+            public void onError(Throwable errore) {
+              Toast.makeText(RegisterActivity.this,
+                      "Errore nel salvataggio dei dati utente", Toast.LENGTH_SHORT).show();
+              result = false;
+            }
+          });
+        }
+
+        @Override
+        public void onError(Throwable errore) {
+          if (errore instanceof EmailGiaInUsoException) {
+            etEmail.setError("Indirizzo email già in uso");
+          } else {
+            Toast.makeText(RegisterActivity.this,
+                    "Errore durante la registrazione", Toast.LENGTH_SHORT).show();
           }
+          result = false;
         }
       });
     } catch (RegistrazioneException | CampiException e) {
