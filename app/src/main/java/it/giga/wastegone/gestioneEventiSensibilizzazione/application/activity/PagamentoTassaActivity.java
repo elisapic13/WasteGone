@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.utils.FormUtils;
 import it.giga.wastegone.utils.FormUtils.PagamentoException;
 
@@ -51,7 +52,7 @@ public class PagamentoTassaActivity extends AppCompatActivity {
     btnConfermaPagamento = findViewById(R.id.btnConfermaPagamento);
     btnIndietro = findViewById(R.id.btnIndietro);
 
-    tassaLogic = new TassaLogic();
+    tassaLogic = LogicFactory.tassaLogic();
     tassaId = getIntent().getStringExtra("tassaId");
 
     btnConfermaPagamento.setOnClickListener(this::onConfermaPagamentoClicked);

@@ -21,6 +21,7 @@ import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.LoginCampiException;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.LoginException;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.utils.FormUtils;
 
 
@@ -61,7 +62,7 @@ public class LoginActivity extends AppCompatActivity {
 
 
     // Initialize LoginRegisterLogic
-    loginRegisterLogic = new LoginRegisterLogic();
+    loginRegisterLogic = LogicFactory.loginRegisterLogic();
 
     // Quando viene premuto il bottone accedi vengono inviate le informazioni del form al metodo
     // che permette il login

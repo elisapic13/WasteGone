@@ -18,6 +18,7 @@ import java.util.List;
 
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.EventiLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
 
 /**
@@ -49,7 +50,7 @@ public class SezioneEventiActivity extends AppCompatActivity {
     btnIndietro = findViewById(R.id.btnIndietro);
 
     RecyclerView recyclerView = findViewById(R.id.recyclerViewEventi);
-    EventiLogic eventiLogic = new EventiLogic();
+    EventiLogic eventiLogic = LogicFactory.eventiLogic();
     List<Event> events = new ArrayList<>();
     EventAdapter adapter = new EventAdapter(this, events);
     recyclerView.setAdapter(adapter);

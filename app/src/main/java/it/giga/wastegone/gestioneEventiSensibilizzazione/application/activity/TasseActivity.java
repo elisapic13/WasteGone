@@ -15,6 +15,7 @@ import java.util.List;
 import android.widget.Button;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
 
 /**
@@ -56,7 +57,7 @@ public class TasseActivity extends AppCompatActivity {
 
     // Inizializza la lista delle tasse e l'adapter
     tasseList = new ArrayList<>();
-    tassaLogic = new TassaLogic();
+    tassaLogic = LogicFactory.tassaLogic();
     tassaAdapter = new TassaAdapter(this, tasseList);
     recyclerViewTasse.setAdapter(tassaAdapter);
 
