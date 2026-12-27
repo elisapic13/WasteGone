@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.CalendarioLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.storage.entity.Rifiuto;
 
 /**
@@ -56,7 +57,7 @@ public class CalendarioActivity extends AppCompatActivity {
 
     btnIndietro.setOnClickListener(v -> finish());
 
-    calendarioLogic = new CalendarioLogic();
+    calendarioLogic = LogicFactory.calendarioLogic();
 
     // Carica i dati dal database
     loadCalendario();

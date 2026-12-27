@@ -23,6 +23,7 @@ import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.CampiException;
 import it.giga.wastegone.gestioneProfiloUtente.application.exception.RegistrazioneException;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
+import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneProfiloUtente.storage.entity.User;
 import it.giga.wastegone.utils.FormUtils;
 
@@ -113,7 +114,7 @@ public class RegisterActivity extends AppCompatActivity {
     tvLogin = findViewById(R.id.tvLogin);
 
     if (loginRegisterLogic == null) {
-      loginRegisterLogic = new LoginRegisterLogic();
+      loginRegisterLogic = LogicFactory.loginRegisterLogic();
     }
 
     btnRegistrati.setOnClickListener(v -> {
