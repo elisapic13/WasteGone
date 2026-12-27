@@ -1,5 +1,6 @@
 package it.giga.wastegone.gestioneSmaltimentoRifiuti.application.activity;
 
+import it.giga.wastegone.utils.Callback;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -67,12 +68,17 @@ public class CalendarioActivity extends AppCompatActivity {
    * Carica il calendario dei rifiuti tramite la logica e aggiorna l'adapter.
    */
   private void loadCalendario() {
-    calendarioLogic.getCalendarioRifiuti()
-            .addOnSuccessListener(rifiuti -> {
+      calendarioLogic.getCalendarioRifiuti(new Callback<List<Rifiuto>>() {
+          @Override
+          public void onSuccess(List<Rifiuto> rifiuti) {
               rifiutiList.addAll(rifiuti);
               adapter.notifyDataSetChanged();
-            })
-            .addOnFailureListener(e ->
-                    Log.e("FirestoreError", "Errore nel caricamento dei dati: ", e));
+          }
+
+          @Override
+          public void onError(Throwable errore) {
+              Log.e("FirestoreError", "Errore nel caricamento dei dati: ", errore);
+          }
+      });
   }
 }

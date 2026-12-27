@@ -1,5 +1,10 @@
 package it.giga.wastegone.gestioneSmaltimentoRifiuti.storage.dataAccess;
 
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.repository.CalendarioRepository;
+import it.giga.wastegone.utils.Callback;
+import java.util.ArrayList;
+import java.util.List;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -12,7 +17,7 @@ import java.time.DayOfWeek;
  * Questa classe rappresenta un oggetto per l'interazione con i dati dei rifiuti memorizzati
  * nel database Firebase Firestore.
  */
-public class FirebaseRifiutoDAO {
+public class FirebaseRifiutoDAO implements CalendarioRepository {
   private static final String TABLE_NAME = "Rifiuti";
 
   FirebaseFirestore db;
@@ -118,5 +123,34 @@ public class FirebaseRifiutoDAO {
   public Task<QuerySnapshot> doRetrieveRifiutoByColore(String colore) {
     return db.collection(TABLE_NAME).
             whereEqualTo("colore", colore).get();
+  }
+
+  /**
+   * Recupera tutti i rifiuti, convertendo i documenti in {@link Rifiuto}.
+   * I documenti che non possono essere convertiti vengono ignorati.
+   *
+   * @param callback riceve la lista dei rifiuti oppure l'errore.
+   */
+  @Override
+  public void getAllRifiuti(Callback<List<Rifiuto>> callback) {
+    doRetrieveAllRifiuti().continueWith(task -> {
+              List<Rifiuto> rifiuti = new ArrayList<>();
+              for (QueryDocumentSnapshot document : task.getResult()) {
+                try {
+                  Rifiuto.Categoria categoria = Rifiuto.Categoria.valueOf(document.getString("categoria"));
+                  DayOfWeek giornoConferimento =
+                          DayOfWeek.valueOf(document.getString("giornoConferimento"));
+
+                  rifiuti.add(new Rifiuto(categoria, document.getString("istruzioni"),
+                          giornoConferimento, document.getString("orarioConferimento"),
+                          document.getString("colore"), document.getString("codiceColore")));
+                } catch (RuntimeException e) {
+                  // documento non valido: viene ignorato
+                }
+              }
+              return rifiuti;
+            })
+            .addOnSuccessListener(callback::onSuccess)
+            .addOnFailureListener(callback::onError);
   }
 }
