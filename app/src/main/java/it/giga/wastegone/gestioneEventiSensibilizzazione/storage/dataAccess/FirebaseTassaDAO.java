@@ -1,5 +1,10 @@
 package it.giga.wastegone.gestioneEventiSensibilizzazione.storage.dataAccess;
 
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.repository.TassaRepository;
+import it.giga.wastegone.utils.Callback;
+import java.util.ArrayList;
+import java.util.List;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -11,7 +16,7 @@ import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Tassa;
  * Questa classe rappresenta un oggetto per l'interazione con i dati delle tasse
  * memorizzate nel database Firebase Firestore.
  */
-public class FirebaseTassaDAO {
+public class FirebaseTassaDAO implements TassaRepository {
   private static final String TABLE_NAME = "Tasse";
 
   FirebaseFirestore db;
@@ -104,5 +109,59 @@ public class FirebaseTassaDAO {
   public Task<QuerySnapshot> doRetrieveAllTasseNonPagateByUserId(String userID) {
     return db.collection(TABLE_NAME).whereEqualTo("userID", userID)
             .whereEqualTo("isPagato", false).get();
+  }
+
+  /**
+   * Recupera tutte le tasse di un utente, compreso l'id del documento di ciascuna.
+   * I documenti che non possono essere convertiti in {@link Tassa} vengono ignorati.
+   *
+   * @param userId ID dell'utente.
+   * @param callback riceve la lista delle tasse oppure l'errore.
+   */
+  @Override
+  public void getTasseByUserId(String userId, Callback<List<Tassa>> callback) {
+    doRetrieveAllTasseByUserId(userId).continueWith(task -> {
+              List<Tassa> tasse = new ArrayList<>();
+              for (QueryDocumentSnapshot document : task.getResult()) {
+                try {
+                  Tassa tassa = document.toObject(Tassa.class);
+                  tassa.setDocumentId(document.getId());
+                  tasse.add(tassa);
+                } catch (RuntimeException e) {
+                  // documento non valido: viene ignorato
+                }
+              }
+              return tasse;
+            })
+            .addOnSuccessListener(callback::onSuccess)
+            .addOnFailureListener(callback::onError);
+  }
+
+  /**
+   * Recupera una tassa tramite id.
+   *
+   * @param tassaId ID del documento della tassa.
+   * @param callback riceve la tassa, null se non esiste, oppure l'errore.
+   */
+  @Override
+  public void getTassaById(String tassaId, Callback<Tassa> callback) {
+    doRetrieveTassaById(tassaId)
+            .continueWith(task -> task.getResult().toObject(Tassa.class))
+            .addOnSuccessListener(callback::onSuccess)
+            .addOnFailureListener(callback::onError);
+  }
+
+  /**
+   * Aggiorna i dati di una tassa.
+   *
+   * @param tassa la tassa aggiornata.
+   * @param tassaId ID del documento della tassa.
+   * @param callback riceve l'esito dell'operazione.
+   */
+  @Override
+  public void updateTassa(Tassa tassa, String tassaId, Callback<Void> callback) {
+    doUpdateTassa(tassa, tassaId)
+            .addOnSuccessListener(callback::onSuccess)
+            .addOnFailureListener(callback::onError);
   }
 }

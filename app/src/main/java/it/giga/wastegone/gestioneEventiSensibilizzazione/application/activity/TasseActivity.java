@@ -1,5 +1,6 @@
 package it.giga.wastegone.gestioneEventiSensibilizzazione.application.activity;
 
+import it.giga.wastegone.utils.Callback;
 import android.os.Bundle;
 import android.util.Log;
 import androidx.activity.EdgeToEdge;
@@ -83,9 +84,16 @@ public class TasseActivity extends AppCompatActivity {
   private void loadTasseFromDatabase() {
     String userID = FirebaseAuth.getInstance().getCurrentUser().getUid();
     Log.d("TasseActivity", "Caricamento dati dal database per l'utente: " + userID);
-    tassaLogic.getTasseByUserId(userID)
-            .addOnSuccessListener(tassaAdapter::setTasse)
-            .addOnFailureListener(e ->
-                    Log.e("TasseActivity", "Errore nel recupero dei documenti: ", e));
+    tassaLogic.getTasseByUserId(userID, new Callback<List<Tassa>>() {
+      @Override
+      public void onSuccess(List<Tassa> tasse) {
+        tassaAdapter.setTasse(tasse);
+      }
+
+      @Override
+      public void onError(Throwable errore) {
+        Log.e("TasseActivity", "Errore nel recupero dei documenti: ", errore);
+      }
+    });
   }
 }
