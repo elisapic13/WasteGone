@@ -20,6 +20,7 @@ import it.giga.wastegone.R;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.EventiLogic;
 import it.giga.wastegone.start.LogicFactory;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.storage.entity.Event;
+import it.giga.wastegone.utils.Callback;
 
 /**
  * Activity che gestisce la sezione eventi contenente la lista degli eventi.
@@ -57,10 +58,17 @@ public class SezioneEventiActivity extends AppCompatActivity {
     recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
     // Carica gli eventi dal database
-    eventiLogic.getAllEvents()
-            .addOnSuccessListener(adapter::setEvents)
-            .addOnFailureListener(e ->
-                    Log.e("SezioneEventiActivity", "Errore nel recupero degli eventi: ", e));
+    eventiLogic.getAllEvents(new Callback<List<Event>>() {
+      @Override
+      public void onSuccess(List<Event> eventi) {
+        adapter.setEvents(eventi);
+      }
+
+      @Override
+      public void onError(Throwable errore) {
+        Log.e("SezioneEventiActivity", "Errore nel recupero degli eventi: ", errore);
+      }
+    });
 
     // Listener per tornare indietro quando viene premuto il bottone Indietro
     btnIndietro.setOnClickListener(v -> finish());
