@@ -140,3 +140,14 @@ main {
 }
 
 .scheda-rifiuto p { margin: 4px 0; }
+
+/* Tasse */
+.pagata {
+  font-weight: 700;
+  color: var(--verde-scuro);
+}
+
+.non-pagata {
+  font-weight: 700;
+  color: var(--rosso);
+}

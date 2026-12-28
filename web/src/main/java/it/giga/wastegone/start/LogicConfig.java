@@ -8,6 +8,8 @@ import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.Calendario
 import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.repository.CalendarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.TassaLogic;
+import it.giga.wastegone.gestioneEventiSensibilizzazione.application.repository.TassaRepository;
 
 /**
  * Collega le logiche di core ai repository del web, come fa LogicFactory nell'app.
@@ -46,5 +48,16 @@ public class LogicConfig {
     @Bean
     public CalendarioLogic calendarioLogic(CalendarioRepository repository) {
         return new CalendarioLogic(repository);
+    }
+
+    /**
+     * Logica delle tasse.
+     *
+     * @param repository il repository delle tasse
+     * @return la logica collegata al repository
+     */
+    @Bean
+    public TassaLogic tassaLogic(TassaRepository repository) {
+        return new TassaLogic(repository);
     }
 }
