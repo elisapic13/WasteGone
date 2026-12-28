@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Chiavi private di Firebase
+*firebase-adminsdk*.json
+*serviceAccount*.json
