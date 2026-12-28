@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titolo, contenuto)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:replace="${titolo}">WasteGone</title>
+  <link rel="icon" th:href="@{/img/logo_wg.png}">
+  <link rel="stylesheet" th:href="@{/css/stile.css}">
+</head>
+<body>
+<header class="intestazione">
+  <a class="marchio" th:href="@{/}">
+    <img th:src="@{/img/logo_wg.png}" alt="" width="40" height="40">
+    WasteGone
+  </a>
+  <nav class="menu">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/eventi}">Eventi</a>
+    <a th:if="${session.uid != null}" th:href="@{/calendario}">Calendario</a>
+    <a th:if="${session.uid != null}" th:href="@{/tasse}">Tasse</a>
+    <a th:if="${session.uid == null}" th:href="@{/login}">Login</a>
+    <a th:if="${session.uid == null}" th:href="@{/registrazione}">Registrati</a>
+    <form th:if="${session.uid != null}" th:action="@{/logout}" method="post">
+      <button type="submit">Logout</button>
+    </form>
+  </nav>
+</header>
+<p class="avviso" role="status" th:if="${messaggio}" th:text="${messaggio}"></p>
+<p class="avviso errore" role="alert" th:if="${errore}" th:text="${errore}"></p>
+<main th:replace="${contenuto}"></main>
+</body>
+</html>
