@@ -123,3 +123,20 @@ main {
   font: inherit;
   cursor: pointer;
 }
+
+/* Calendario */
+.scheda-rifiuto .riquadro {
+  height: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+.scheda-rifiuto h2 { text-align: center; }
+
+.scheda-rifiuto img {
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.scheda-rifiuto p { margin: 4px 0; }
