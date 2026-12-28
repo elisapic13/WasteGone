@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "WasteGone"
 include(":app")
 include(":core")
+include(":web")
