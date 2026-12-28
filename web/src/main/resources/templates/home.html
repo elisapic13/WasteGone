@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Benvenuto in WasteGone</h1>
+  <div class="elenco">
+    <section class="scheda">
+      <h2>Eventi</h2>
+      <p>Gli eventi di sensibilizzazione.</p>
+      <a th:href="@{/eventi}">Vai agli eventi</a>
+    </section>
+    <section class="scheda" th:if="${session.uid != null}">
+      <h2>Calendario</h2>
+      <p>I giorni di conferimento dei rifiuti.</p>
+      <a th:href="@{/calendario}">Vai al calendario</a>
+    </section>
+    <section class="scheda" th:if="${session.uid != null}">
+      <h2>Tasse</h2>
+      <p>Lo storico delle tue tasse.</p>
+      <a th:href="@{/tasse}">Vai alle tasse</a>
+    </section>
+  </div>
+  <p th:if="${session.uid == null}">
+    <a th:href="@{/login}">Accedi</a> per vedere il calendario dei rifiuti e le tue tasse.
+  </p>
+</main>
+</body>
+</html>

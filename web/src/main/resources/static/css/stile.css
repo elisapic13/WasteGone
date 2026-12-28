@@ -1,0 +1,125 @@
+:root {
+  --verde: #6CA33B;
+  --verde-scuro: #556B2F;
+  --verde-chiaro: #E9FFEA;
+  --rosso: #B3261E;
+  --testo: #22301A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--testo);
+  background: #FFFFFF;
+}
+
+a { color: var(--verde-scuro); }
+
+/* Intestazione e menu */
+.intestazione {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 24px;
+  background: var(--verde-chiaro);
+  border-bottom: 2px solid var(--verde);
+}
+
+.marchio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.menu form { margin: 0; }
+
+.menu button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--verde-scuro);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Contenuto */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.avviso {
+  max-width: 852px;
+  margin: 24px auto 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--verde);
+  background: var(--verde-chiaro);
+}
+
+.avviso.errore {
+  border-color: var(--rosso);
+  background: #FDECEA;
+}
+
+/* Elenchi di schede */
+.elenco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.scheda {
+  padding: 16px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+}
+
+.scheda h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+/* Form */
+.modulo {
+  display: grid;
+  gap: 16px;
+  max-width: 400px;
+}
+
+.modulo label {
+  display: grid;
+  gap: 4px;
+}
+
+.modulo input {
+  padding: 10px;
+  border: 1px solid var(--verde-scuro);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.pulsante {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--verde-scuro);
+  color: #FFFFFF;
+  font: inherit;
+  cursor: pointer;
+}
