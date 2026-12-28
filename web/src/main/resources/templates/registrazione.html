@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>Registrazione - WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Registrazione</h1>
+  <!-- novalidate: i controlli e i messaggi sono quelli di core -->
+  <form class="modulo" th:action="@{/registrazione}" method="post" novalidate>
+    <label>
+      Nome
+      <input type="text" name="nome" th:value="${nome}" autocomplete="given-name">
+    </label>
+    <label>
+      Cognome
+      <input type="text" name="cognome" th:value="${cognome}" autocomplete="family-name">
+    </label>
+    <label>
+      Indirizzo
+      <input type="text" name="indirizzo" th:value="${indirizzo}"
+             placeholder="via roma 10" autocomplete="street-address">
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" th:value="${email}" autocomplete="username">
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" autocomplete="new-password">
+    </label>
+    <label>
+      Conferma password
+      <input type="password" name="confermaPassword" autocomplete="new-password">
+    </label>
+    <button class="pulsante" type="submit">Registrati</button>
+  </form>
+  <p>Hai già un account? <a th:href="@{/login}">Accedi</a></p>
+</main>
+</body>
+</html>

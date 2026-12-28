@@ -1,10 +1,11 @@
 package it.giga.wastegone.start;
 
-import org.springframework.context.annotation.Configuration;
-
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.EventiLogic;
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.repository.EventRepository;
+import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
+import it.giga.wastegone.gestioneProfiloUtente.application.repository.AuthRepository;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 /**
  * Collega le logiche di core ai repository del web, come fa LogicFactory nell'app.
@@ -21,5 +22,16 @@ public class LogicConfig {
     @Bean
     public EventiLogic eventiLogic(EventRepository eventRepository) {
         return new EventiLogic(eventRepository);
+    }
+
+    /**
+     * Crea la logica di login e registrazione.
+     *
+     * @param repository il repository degli utenti
+     * @return la logica di login e registrazione
+     */
+    @Bean
+    public LoginRegisterLogic loginRegisterLogic(AuthRepository repository) {
+        return new LoginRegisterLogic(repository);
     }
 }

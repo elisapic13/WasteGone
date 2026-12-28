@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>Login - WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Login</h1>
+  <!-- novalidate: i controlli e i messaggi sono quelli di core -->
+  <form class="modulo" th:action="@{/login}" method="post" novalidate>
+    <label>
+      Email
+      <input type="email" name="email" th:value="${email}" autocomplete="username">
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" autocomplete="current-password">
+    </label>
+    <button class="pulsante" type="submit">Accedi</button>
+  </form>
+  <p>Non hai un account? <a th:href="@{/registrazione}">Registrati</a></p>
+</main>
+</body>
+</html>
