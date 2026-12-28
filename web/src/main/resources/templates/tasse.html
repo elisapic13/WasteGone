@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>Tasse - WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Le tue tasse</h1>
+  <p th:if="${tasse != null and tasse.isEmpty()}">Nessuna tassa presente.</p>
+  <div class="elenco">
+    <section class="scheda" th:each="tassa : ${tasse}">
+      <h2 th:text="|Importo: €${tassa.importo}|"></h2>
+      <p th:text="|Scadenza: ${tassa.dataScadenza}|"></p>
+      <p th:class="${tassa.isPagato ? 'pagata' : 'non-pagata'}"
+         th:text="${tassa.isPagato ? 'Pagata' : 'Non pagata'}"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
