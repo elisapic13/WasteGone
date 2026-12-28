@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>Eventi - WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Eventi</h1>
+  <p th:if="${eventi != null and eventi.isEmpty()}">Nessun evento disponibile.</p>
+  <div class="elenco">
+    <section class="scheda" th:each="evento : ${eventi}">
+      <h2 th:text="${evento.nome}"></h2>
+      <details>
+        <summary>Clicca qui per maggiori informazioni</summary>
+        <p><strong>Data:</strong> <span th:text="${evento.data}"></span></p>
+        <p><strong>Ora:</strong> <span th:text="${evento.ora}"></span></p>
+        <p><strong>Luogo:</strong> <span th:text="${evento.luogo}"></span></p>
+        <p><strong>Stato:</strong>
+          <span th:text="${evento.stato != null ? evento.stato : 'Non specificato'}"></span></p>
+        <p><strong>Addetti:</strong> <span th:text="${evento.nomiAddetti}"></span></p>
+        <p><strong>Programmazione:</strong> <span th:text="${evento.programmazione}"></span></p>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
