@@ -4,6 +4,8 @@ import it.giga.wastegone.gestioneEventiSensibilizzazione.application.logic.Event
 import it.giga.wastegone.gestioneEventiSensibilizzazione.application.repository.EventRepository;
 import it.giga.wastegone.gestioneProfiloUtente.application.logic.LoginRegisterLogic;
 import it.giga.wastegone.gestioneProfiloUtente.application.repository.AuthRepository;
+import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.logic.CalendarioLogic;
+import it.giga.wastegone.gestioneSmaltimentoRifiuti.application.repository.CalendarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -33,5 +35,16 @@ public class LogicConfig {
     @Bean
     public LoginRegisterLogic loginRegisterLogic(AuthRepository repository) {
         return new LoginRegisterLogic(repository);
+    }
+
+    /**
+     * Logica del calendario dei rifiuti.
+     *
+     * @param repository il repository dei rifiuti
+     * @return la logica collegata al repository
+     */
+    @Bean
+    public CalendarioLogic calendarioLogic(CalendarioRepository repository) {
+        return new CalendarioLogic(repository);
     }
 }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(~{::title}, ~{::main})}">
+<head>
+  <title>Calendario - WasteGone</title>
+</head>
+<body>
+<main>
+  <h1>Calendario settimanale</h1>
+  <p th:if="${rifiuti != null and rifiuti.isEmpty()}">Nessun conferimento disponibile.</p>
+  <div class="elenco">
+    <section class="scheda scheda-rifiuto" th:each="rifiuto, stato : ${rifiuti}"
+             th:style="|background-color: ${colori[stato.index]}|">
+      <div class="riquadro">
+        <h2 th:text="${rifiuto.giornoConferimento != null
+            ? rifiuto.giornoConferimento : 'Giorno non specificato'}"></h2>
+        <img th:src="@{/img/{file}(file=${rifiuto.categoria != null
+            ? 'ic_' + #strings.toLowerCase(rifiuto.categoria) + '.png'
+            : 'logodark.png'})}" alt="" width="100" height="100">
+        <p th:text="|Categoria: ${rifiuto.categoria != null
+            ? rifiuto.categoria : 'Non specificata'}|"></p>
+        <p th:text="|Orario: ${rifiuto.orarioConferimento != null
+            ? rifiuto.orarioConferimento : 'Non specificato'}|"></p>
+        <p th:text="|Istruzioni: ${rifiuto.istruzioni != null
+            ? rifiuto.istruzioni : 'Nessuna istruzione'}|"></p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
